@@ -1,0 +1,9 @@
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project MinhaR8.xcodeproj -scheme MinhaR8 -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
